@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1735">
+<title>DidiHomesLagos | Booking Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">⌂</div>
+    <div>
+      <h2>DidiHomes<span>Lagos</span></h2>
+      <small>SHORTLETS • RENTALS • RESERVATIONS</small>
+    </div>
+  </div>
+  <span class="online">● BOOKING STUDIO</span>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <p class="eyebrow">YOUR BUSINESS DASHBOARD</p>
+  <h1>Manage bookings.<br><span>Welcome guests.</span></h1>
+  <p>Create professional booking invoices and reservation confirmations in minutes.</p>
+</section>
+
+<div class="stats">
+  <div class="stat-card">
+    <span>BUSINESS</span>
+    <h3>DidiHomesLagos</h3>
+  </div>
+  <div class="stat-card">
+    <span>DOCUMENT</span>
+    <h3>Booking Confirmation</h3>
+  </div>
+</div>
+
+<section class="workspace">
+
+<!-- BOOKING FORM -->
+
+<div class="form-panel">
+
+  <div class="section-heading">
+    <span class="number">01</span>
+    <div>
+      <h2>Guest Information</h2>
+      <p>Enter your customer's details.</p>
+    </div>
+  </div>
+
+  <form id="invoiceForm">
+
+    <label>Guest Full Name</label>
+    <input id="customer" type="text" placeholder="Customer's full name" required>
+
+    <label>Guest Phone Number</label>
+    <input id="customerPhone" type="tel" placeholder="Phone number" required>
+
+    <label>Guest Email (Optional)</label>
+    <input id="customerEmail" type="email" placeholder="Email address">
+
+    <label>Number of Guests</label>
+    <input id="guestCount" type="number" min="1" value="1">
+
+    <div class="form-divider"></div>
+
+    <div class="section-heading">
+      <span class="number">02</span>
+      <div>
+        <h2>Apartment Details</h2>
+        <p>Where will the guest be staying?</p>
+      </div>
+    </div>
+
+    <label>Apartment Name / Type</label>
+    <input id="apartment" type="text" placeholder="e.g. 2 Bedroom Luxury Apartment" required>
+
+    <label>Full Apartment Address</label>
+    <textarea id="location" placeholder="Enter complete apartment address" required></textarea>
+
+    <div class="form-divider"></div>
+
+    <div class="section-heading">
+      <span class="number">03</span>
+      <div>
+        <h2>Check-in & Check-out</h2>
+        <p>Set the reservation dates and times.</p>
+      </div>
+    </div>
+
+    <div class="two-columns">
+      <div>
+        <label>Check-in Date</label>
+        <input id="checkin" type="date" required>
+      </div>
+      <div>
+        <label>Check-out Date</label>
+        <input id="checkout" type="date" required>
+      </div>
+    </div>
+
+    <div class="two-columns">
+      <div>
+        <label>Check-in Time</label>
+        <input id="checkinTime" type="time" value="13:00" required>
+      </div>
+      <div>
+        <label>Check-out Time</label>
+        <input id="checkoutTime" type="time" value="12:00" required>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="section-heading">
+      <span class="number">04</span>
+      <div>
+        <h2>Payment Breakdown</h2>
+        <p>Enter the booking charges.</p>
+      </div>
+    </div>
+
+    <label>Accommodation Fee Per Night (₦)</label>
+    <input id="nightRate" type="number" min="0" placeholder="Enter nightly rate" required>
+
+    <label>Additional Charges (₦)</label>
+    <input id="extraFee" type="number" min="0" value="0">
+
+    <label>Refundable Caution Deposit (₦)</label>
+    <input id="deposit" type="number" min="0" value="0">
+
+    <label>Payment Status</label>
+    <select id="paymentStatus">
+      <option value="Pending">Pending</option>
+      <option value="Paid">Paid</option>
+      <option value="Part Payment">Part Payment</option>
+    </select>
+
+    <label>Amount Already Paid (₦)</label>
+    <input id="paidAmount" type="number" min="0" value="0">
+
+    <div class="form-divider"></div>
+
+    <div class="section-heading">
+      <span class="number">05</span>
+      <div>
+        <h2>Bank Payment Details</h2>
+        <p>Enter the account to receive payments.</p>
+      </div>
+    </div>
+
+    <label>Bank Name</label>
+    <input id="bankName" type="text" placeholder="e.g. Wema Bank">
+
+    <label>Account Name</label>
+    <input id="accountName" type="text" placeholder="Account holder's name">
+
+    <label>Account Number</label>
+    <input id="accountNumber" type="text" inputmode="numeric" placeholder="Account number">
+
+    <div class="form-divider"></div>
+
+    <div class="section-heading">
+      <span class="number">06</span>
+      <div>
+        <h2>Arrival Instructions</h2>
+        <p>Tell guests what to do when they arrive.</p>
+      </div>
+    </div>
+
+    <label>Reception / Check-in Instructions</label>
+    <textarea id="arrivalInstructions" rows="5">Upon arrival, kindly submit your name at the reception and inform them of your booking with DidiHomesLagos.</textarea>
+
+    <label>Emergency / Assistance Contact</label>
+    <input id="emergencyPhone" type="tel" placeholder="Contact number">
+
+    <div class="form-divider"></div>
+
+    <div class="section-heading">
+      <span class="number">07</span>
+      <div>
+        <h2>House Rules & Policies</h2>
+        <p>Rules guests must follow during their stay.</p>
+      </div>
+    </div>
+
+    <textarea id="houseRules" rows="8">No smoking inside the apartment.
+No excessive noise or loud parties.
+Only registered guests are permitted.
+No pets allowed (if applicable).
+Return keys upon checkout.
+Keep the apartment clean and handle property responsibly.</textarea>
+
+    <label>Additional Notes (Optional)</label>
+    <textarea id="notes" placeholder="Any other information for the guest"></textarea>
+
+    <button type="submit" class="generate-btn">
+      Generate Booking Confirmation <span>→</span>
+    </button>
+
+  </form>
+</div>
+
+<!-- DOCUMENT PREVIEW -->
+
+<div class="preview-panel">
+
+  <div class="preview-heading">
+    <div>
+      <span class="number">08</span>
+      <h2>Booking Document</h2>
+    </div>
+    <span class="preview-label">LIVE PREVIEW</span>
+  </div>
+
+  <div id="invoice" class="invoice">
+
+    <div class="invoice-header">
+      <div>
+        <h2>DidiHomes<span>Lagos</span></h2>
+        <p>SHORTLETS | RENTALS | RESERVATIONS</p>
+        <small>Your comfort, our priority.</small>
+      </div>
+      <div class="house-icon">⌂</div>
+    </div>
+
+    <div class="invoice-title">
+      <h1>BOOKING<br>CONFIRMATION</h1>
+      <p>YOUR RESERVATION DETAILS</p>
+    </div>
+
+    <div class="invoice-meta">
+      <div>
+        <small>BOOKING NUMBER</small>
+        <strong id="outNumber">DHL-0001</strong>
+      </div>
+      <div>
+        <small>DATE ISSUED</small>
+        <strong id="outDate">--</strong>
+      </div>
+    </div>
+
+    <div class="confirmation-banner" id="outConfirmation">
+      BOOKING DETAILS
+    </div>
+
+    <div class="invoice-details">
+      <div>
+        <h3>GUEST INFORMATION</h3>
+        <p id="outCustomer">Guest name</p>
+        <p id="outPhone">Phone number</p>
+        <p id="outEmail">Email address</p>
+        <p id="outGuests">1 Guest</p>
+      </div>
+      <div>
+        <h3>APARTMENT DETAILS</h3>
+        <p id="outApartment">Apartment name</p>
+        <p id="outLocation">Apartment address</p>
+      </div>
+    </div>
+
+    <div class="stay-heading">RESERVATION SCHEDULE</div>
+
+    <div class="stay-details">
+      <div>
+        <small>CHECK-IN</small>
+        <strong id="outCheckin">--</strong>
+        <p id="outCheckinTime">1:00 PM</p>
+      </div>
+      <div>
+        <small>CHECK-OUT</small>
+        <strong id="outCheckout">--</strong>
+        <p id="outCheckoutTime">12:00 PM</p>
+      </div>
+    </div>
+
+    <p class="nights-line">Duration: <strong id="outNights">0 Nights</strong></p>
+
+    <div class="stay-heading">PAYMENT BREAKDOWN</div>
+
+    <div class="charges">
+      <div>
+        <span>Accommodation Fee</span>
+        <strong id="outAccommodation">₦0</strong>
+      </div>
+      <div>
+        <span>Additional Charges</span>
+        <strong id="outExtra">₦0</strong>
+      </div>
+      <div>
+        <span>Refundable Caution Deposit</span>
+        <strong id="outDeposit">₦0</strong>
+      </div>
+      <div class="grand-total">
+        <span>TOTAL BOOKING AMOUNT</span>
+        <strong id="outTotal">₦0</strong>
+      </div>
+      <div>
+        <span>Amount Paid</span>
+        <strong id="outPaid">₦0</strong>
+      </div>
+      <div class="balance-row">
+        <span>Outstanding Balance</span>
+        <strong id="outBalance">₦0</strong>
+      </div>
+    </div>
+
+    <div class="payment-box">
+      <h3>PAYMENT DETAILS</h3>
+      <p>BANK NAME: <strong id="outBank">Not provided</strong></p>
+      <p>ACCOUNT NAME: <strong id="outAccount">Not provided</strong></p>
+      <p>ACCOUNT NUMBER: <strong id="outAccountNumber">Not provided</strong></p>
+      <p>PAYMENT STATUS: <strong id="outStatus">PENDING</strong></p>
+    </div>
+
+    <div class="instructions-section">
+      <h3>ARRIVAL & CHECK-IN INSTRUCTIONS</h3>
+      <p id="outInstructions">Arrival instructions will appear here.</p>
+      <p><strong>Assistance:</strong> <span id="outEmergency">Not provided</span></p>
+    </div>
+
+    <div class="rules-section">
+      <h3>HOUSE RULES & POLICIES</h3>
+      <ul id="outRules">
+        <li>No smoking inside the apartment.</li>
+        <li>No excessive noise or loud parties.</li>
+        <li>Only registered guests are permitted.</li>
+        <li>No pets allowed (if applicable).</li>
+        <li>Return keys upon checkout.</li>
+        <li>Keep the apartment clean and handle property responsibly.</li>
+      </ul>
+    </div>
+
+    <div class="notes-section">
+      <h3>ADDITIONAL INFORMATION</h3>
+      <p id="outNotes">Thank you for choosing DidiHomesLagos.</p>
+    </div>
+
+    <div class="invoice-footer">
+      <h3>Thank you for choosing DidiHomesLagos!</h3>
+      <p>We look forward to welcoming you.</p>
+      <strong>+234 07041471778</strong>
+      <p>@didihomeslagos</p>
+    </div>
+
+  </div>
+
+  <div class="invoice-actions">
+    <button type="button" id="printBtn">Download / Print PDF</button>
+    <button type="button" id="whatsappBtn">Share on WhatsApp</button>
+  </div>
+
+</div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 DidiHomesLagos. All Rights Reserved.</p>
+  <small>Professional Booking Management Studio</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
